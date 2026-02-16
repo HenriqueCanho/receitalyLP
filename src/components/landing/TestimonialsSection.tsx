@@ -31,7 +31,7 @@ const TestimonialsSection = () => {
           {testimonials.map((t, i) => (
             <div
               key={t.name}
-              className="rounded-2xl bg-background border border-border p-7 shadow-card animate-fade-up"
+              className="rounded-xl bg-background border border-border p-7 shadow-card transition-all duration-300 hover:shadow-elevated hover:-translate-y-1 animate-fade-up"
               style={{ animationDelay: `${i * 0.1}s` }}
             >
               <div className="flex gap-0.5 mb-4">
