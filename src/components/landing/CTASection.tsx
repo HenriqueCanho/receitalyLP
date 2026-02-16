@@ -1,0 +1,27 @@
+import { Download } from "lucide-react";
+
+const CTASection = () => {
+  return (
+    <section id="download" className="py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-2xl rounded-2xl bg-secondary p-10 md:p-16 text-center shadow-elevated">
+          <h2 className="text-3xl md:text-4xl text-secondary-foreground mb-4">
+            Comece a cozinhar melhor hoje
+          </h2>
+          <p className="text-secondary-foreground/70 mb-8 max-w-md mx-auto">
+            Baixe o Receitaly gratuitamente e descubra milhares de receitas saudáveis e deliciosas.
+          </p>
+          <a
+            href="#"
+            className="inline-flex items-center gap-2 rounded-2xl bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
+          >
+            <Download className="h-5 w-5" />
+            Baixar o app
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default CTASection;
