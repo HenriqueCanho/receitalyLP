@@ -4,7 +4,7 @@ const CTASection = () => {
   return (
     <section id="download" className="py-20 md:py-28">
       <div className="container">
-        <div className="mx-auto max-w-2xl rounded-2xl bg-secondary p-10 md:p-16 text-center shadow-elevated">
+        <div className="mx-auto max-w-2xl rounded-xl bg-secondary p-10 md:p-16 text-center shadow-elevated">
           <h2 className="text-3xl md:text-4xl text-secondary-foreground mb-4">
             Comece a cozinhar melhor hoje
           </h2>
@@ -13,7 +13,7 @@ const CTASection = () => {
           </p>
           <a
             href="#"
-            className="inline-flex items-center gap-2 rounded-2xl bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
           >
             <Download className="h-5 w-5" />
             Baixar o app

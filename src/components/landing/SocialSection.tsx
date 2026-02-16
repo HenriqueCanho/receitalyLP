@@ -19,7 +19,7 @@ const SocialSection = () => {
           {stats.map((s, i) => (
             <div
               key={s.label}
-              className="flex flex-col items-center rounded-2xl border border-border bg-background p-8 shadow-card animate-fade-up"
+              className="flex flex-col items-center rounded-xl border border-border bg-background p-8 shadow-card transition-all duration-300 hover:shadow-elevated hover:-translate-y-1 animate-fade-up"
               style={{ animationDelay: `${i * 0.1}s` }}
             >
               <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-muted text-primary">

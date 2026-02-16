@@ -36,10 +36,10 @@ const BenefitsSection = () => {
           {benefits.map((b, i) => (
             <div
               key={b.title}
-              className="group rounded-2xl border border-border bg-background p-7 shadow-card transition-shadow hover:shadow-elevated animate-fade-up"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              className="group rounded-xl border border-border bg-background p-7 shadow-card transition-all duration-300 hover:shadow-elevated hover:-translate-y-1 animate-fade-up"
+              style={{ animationDelay: `${i * 0.12}s` }}
             >
-              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-primary">
+              <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-muted text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                 <b.icon className="h-6 w-6" strokeWidth={1.5} />
               </div>
               <h3 className="text-lg text-secondary mb-2">{b.title}</h3>

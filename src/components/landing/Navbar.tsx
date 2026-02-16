@@ -7,7 +7,7 @@ const Navbar = () => {
         <span className="font-heading font-extrabold text-xl text-secondary">🍳 Receitaly</span>
         <a
           href="#download"
-          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm text-primary-foreground font-heading font-extrabold transition-transform hover:scale-105 active:scale-95"
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm text-primary-foreground font-heading font-extrabold transition-transform hover:scale-105 active:scale-95"
         >
           <Download className="h-4 w-4" />
           Baixar

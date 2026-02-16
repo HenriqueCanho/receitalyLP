@@ -24,14 +24,14 @@ const CommunityRecipesSection = () => {
           {recipes.map((r, i) => (
             <div
               key={r.title}
-              className="group overflow-hidden rounded-2xl bg-background shadow-card transition-shadow hover:shadow-elevated animate-fade-up"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              className="group overflow-hidden rounded-xl bg-background shadow-card transition-all duration-300 hover:shadow-elevated hover:-translate-y-1 animate-fade-up"
+              style={{ animationDelay: `${i * 0.12}s` }}
             >
               <div className="aspect-square overflow-hidden">
                 <img
                   src={r.image}
                   alt={r.title}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                 />
               </div>
