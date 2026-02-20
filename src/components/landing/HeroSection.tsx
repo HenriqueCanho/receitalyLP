@@ -31,7 +31,7 @@ const HeroSection = () => {
           <img
             src={heroMockup}
             alt="Receitaly app mockup"
-            className="w-64 md:w-80 drop-shadow-2xl"
+            className="w-52 md:w-64 drop-shadow-2xl"
           />
         </div>
       </div>
