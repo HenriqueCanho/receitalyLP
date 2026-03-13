@@ -19,7 +19,7 @@ const CTASection = () => {
           </p>
           <a
             href="#"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 rounded-[6px] bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
           >
             <Download className="h-5 w-5" />
             Baixar o app
