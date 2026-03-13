@@ -1,10 +1,16 @@
 import { Download } from "lucide-react";
+import logoTransparente from "@/assets/logo-transparente.png";
 
 const CTASection = () => {
   return (
     <section id="download" className="py-20 md:py-28">
       <div className="container">
-        <div className="mx-auto max-w-2xl rounded-xl bg-secondary p-10 md:p-16 text-center shadow-elevated">
+        <div className="relative mx-auto max-w-2xl rounded-xl bg-secondary p-10 md:p-16 text-center shadow-elevated overflow-hidden">
+          <img
+            src={logoTransparente}
+            alt=""
+            className="absolute bottom-4 left-4 w-16 md:w-20 opacity-20 pointer-events-none"
+          />
           <h2 className="text-3xl md:text-4xl text-secondary-foreground mb-4">
             Comece a cozinhar melhor hoje
           </h2>
