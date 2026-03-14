@@ -70,17 +70,18 @@ const AppScreensSection = () => {
 
         {/* Carousel */}
         <div className="flex flex-col items-center">
-          {/* Image + arrows */}
-          <div className="relative flex items-center justify-center gap-4 md:gap-8 mb-8">
+          <div className="flex items-center gap-4 md:gap-8 w-full max-w-3xl mx-auto">
+            {/* Left arrow */}
             <button
               onClick={prev}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
+              className="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
               aria-label="Anterior"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
 
-            <div className="w-56 md:w-64 transition-all duration-500">
+            {/* Image */}
+            <div className="flex-shrink-0 w-48 md:w-60 transition-all duration-500">
               <img
                 src={screen.image}
                 alt={`Tela ${screen.title} do Receitaly`}
@@ -88,38 +89,39 @@ const AppScreensSection = () => {
               />
             </div>
 
+            {/* Text */}
+            <div className="flex-1 text-left min-w-0">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-primary">
+                <screen.icon className="h-6 w-6" strokeWidth={1.5} />
+              </div>
+              <h3 className="text-2xl md:text-3xl text-secondary mb-3">{screen.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{screen.description}</p>
+
+              {/* Dots */}
+              <div className="flex gap-2 mt-6">
+                {screens.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActive(i)}
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      i === active
+                        ? "w-8 bg-primary"
+                        : "w-2.5 bg-border hover:bg-muted-foreground/40"
+                    }`}
+                    aria-label={`Ir para ${screens[i].title}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Right arrow */}
             <button
               onClick={next}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
+              className="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
               aria-label="Próximo"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
-          </div>
-
-          {/* Dots */}
-          <div className="flex gap-2 mb-8">
-            {screens.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  i === active
-                    ? "w-8 bg-primary"
-                    : "w-2.5 bg-border hover:bg-muted-foreground/40"
-                }`}
-                aria-label={`Ir para ${screens[i].title}`}
-              />
-            ))}
-          </div>
-
-          {/* Text */}
-          <div className="text-center max-w-lg">
-            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-primary">
-              <screen.icon className="h-6 w-6" strokeWidth={1.5} />
-            </div>
-            <h3 className="text-2xl md:text-3xl text-secondary mb-3">{screen.title}</h3>
-            <p className="text-muted-foreground leading-relaxed">{screen.description}</p>
           </div>
         </div>
       </div>
