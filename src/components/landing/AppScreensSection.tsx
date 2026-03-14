@@ -77,16 +77,12 @@ const AppScreensSection = () => {
               >
                 {/* Phone mockup */}
                 <div className="flex-shrink-0 flex justify-center md:w-5/12">
-                  <div className="relative">
-                    <div className="w-56 md:w-64 rounded-[2.5rem] border-[6px] border-secondary/20 bg-secondary/5 p-2 shadow-elevated">
-                      <img
-                        src={screen.image}
-                        alt={`Tela ${screen.title} do Receitaly`}
-                        className="w-full rounded-[2rem] object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
+                  <img
+                    src={screen.image}
+                    alt={`Tela ${screen.title} do Receitaly`}
+                    className="w-56 md:w-64 rounded-[2rem] shadow-elevated object-cover"
+                    loading="lazy"
+                  />
                 </div>
 
                 {/* Text */}
