@@ -26,13 +26,13 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-4">
           <Link to="/privacidade" className={navLinkClass("/privacidade")}>Privacidade</Link>
           <Link to="/suporte" className={navLinkClass("/suporte")}>Suporte</Link>
-          <a
-            href={location.pathname === "/" ? "#download" : "/#download"}
+          <Link
+            to="/download"
             className="inline-flex items-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 text-sm text-primary-foreground font-heading font-extrabold transition-transform hover:scale-105 active:scale-95"
           >
             <Download className="h-4 w-4" />
             Baixar
-          </a>
+          </Link>
         </div>
 
         {/* Mobile toggle */}
