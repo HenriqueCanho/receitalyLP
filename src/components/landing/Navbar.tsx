@@ -18,7 +18,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-heading font-extrabold text-xl text-secondary">
-          <img src={logo} alt="Receitaly logo" className="h-8 w-8" />
+          <img src={logo} alt="Receitaly logo" className="h-10 w-10" />
           Receitaly
         </Link>
 
