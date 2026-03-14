@@ -1,6 +1,7 @@
 import Navbar from "@/components/landing/Navbar";
 import HeroSection from "@/components/landing/HeroSection";
 import BenefitsSection from "@/components/landing/BenefitsSection";
+import AppScreensSection from "@/components/landing/AppScreensSection";
 import CommunityRecipesSection from "@/components/landing/CommunityRecipesSection";
 import SocialSection from "@/components/landing/SocialSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
@@ -14,6 +15,7 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <BenefitsSection />
+      <AppScreensSection />
       <CommunityRecipesSection />
       <SocialSection />
       <TestimonialsSection />
