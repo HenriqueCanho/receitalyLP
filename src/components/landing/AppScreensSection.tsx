@@ -81,13 +81,12 @@ const AppScreensSection = () => {
             </button>
 
             {/* Image */}
-            <div className="flex-shrink-0 w-48 md:w-60 transition-all duration-500">
-              <img
-                src={screen.image}
-                alt={`Tela ${screen.title} do Receitaly`}
-                className="w-full rounded-[2rem] shadow-elevated object-cover"
-              />
-            </div>
+            <img
+              src={screen.image}
+              alt={`Tela ${screen.title} do Receitaly`}
+              className="flex-shrink-0 w-48 md:w-60 rounded-[2rem] object-cover transition-all duration-500"
+              loading="lazy"
+            />
 
             {/* Text */}
             <div className="flex-1 text-left min-w-0">
