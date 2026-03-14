@@ -1,10 +1,11 @@
+import { useState } from "react";
 import screenHome from "@/assets/screen-home.png";
 import screenProcurar from "@/assets/screen-procurar.png";
 import screenReceita from "@/assets/screen-receita.png";
 import screenComunidade from "@/assets/screen-comunidade.png";
 import screenGeladeira from "@/assets/screen-geladeira.png";
 import screenConta from "@/assets/screen-conta.png";
-import { Home, Search, BookOpen, Users, Refrigerator, UserCircle } from "lucide-react";
+import { Home, Search, BookOpen, Users, Refrigerator, UserCircle, ChevronLeft, ChevronRight } from "lucide-react";
 
 const screens = [
   {
@@ -52,54 +53,74 @@ const screens = [
 ];
 
 const AppScreensSection = () => {
+  const [active, setActive] = useState(0);
+
+  const prev = () => setActive((i) => (i === 0 ? screens.length - 1 : i - 1));
+  const next = () => setActive((i) => (i === screens.length - 1 ? 0 : i + 1));
+
+  const screen = screens[active];
+
   return (
     <section className="py-20 md:py-28">
       <div className="container">
         <div className="text-center mb-16">
-          <p className="font-serif italic text-primary text-sm mb-2">
-            Conheça o app
-          </p>
-          <h2 className="text-3xl md:text-4xl text-secondary">
-            Tudo o que o Receitaly oferece
-          </h2>
+          <p className="font-serif italic text-primary text-sm mb-2">Conheça o app</p>
+          <h2 className="text-3xl md:text-4xl text-secondary">Tudo o que o Receitaly oferece</h2>
         </div>
 
-        <div className="space-y-24 md:space-y-32">
-          {screens.map((screen, i) => {
-            const isReversed = i % 2 !== 0;
-            return (
-              <div
-                key={screen.title}
-                className={`flex flex-col items-center gap-10 md:gap-16 ${
-                  isReversed ? "md:flex-row-reverse" : "md:flex-row"
-                } animate-fade-up`}
-                style={{ animationDelay: `${i * 0.05}s` }}
-              >
-                {/* Phone mockup */}
-                <div className="flex-shrink-0 flex justify-center md:w-5/12">
-                  <img
-                    src={screen.image}
-                    alt={`Tela ${screen.title} do Receitaly`}
-                    className="w-56 md:w-64 rounded-[2rem] shadow-elevated object-cover"
-                    loading="lazy"
-                  />
-                </div>
+        {/* Carousel */}
+        <div className="flex flex-col items-center">
+          {/* Image + arrows */}
+          <div className="relative flex items-center justify-center gap-4 md:gap-8 mb-8">
+            <button
+              onClick={prev}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
+              aria-label="Anterior"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
 
-                {/* Text */}
-                <div className="flex-1 text-center md:text-left">
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-primary">
-                    <screen.icon className="h-6 w-6" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="text-2xl md:text-3xl text-secondary mb-4">
-                    {screen.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed max-w-lg mx-auto md:mx-0">
-                    {screen.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+            <div className="w-56 md:w-64 transition-all duration-500">
+              <img
+                src={screen.image}
+                alt={`Tela ${screen.title} do Receitaly`}
+                className="w-full rounded-[2rem] shadow-elevated object-cover"
+              />
+            </div>
+
+            <button
+              onClick={next}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
+              aria-label="Próximo"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Dots */}
+          <div className="flex gap-2 mb-8">
+            {screens.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActive(i)}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  i === active
+                    ? "w-8 bg-primary"
+                    : "w-2.5 bg-border hover:bg-muted-foreground/40"
+                }`}
+                aria-label={`Ir para ${screens[i].title}`}
+              />
+            ))}
+          </div>
+
+          {/* Text */}
+          <div className="text-center max-w-lg">
+            <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-primary">
+              <screen.icon className="h-6 w-6" strokeWidth={1.5} />
+            </div>
+            <h3 className="text-2xl md:text-3xl text-secondary mb-3">{screen.title}</h3>
+            <p className="text-muted-foreground leading-relaxed">{screen.description}</p>
+          </div>
         </div>
       </div>
     </section>
