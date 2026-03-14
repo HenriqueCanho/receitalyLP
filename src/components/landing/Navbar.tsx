@@ -55,14 +55,14 @@ const Navbar = () => {
             <Link to="/suporte" className={navLinkClass("/suporte")} onClick={() => setIsOpen(false)}>
               Suporte
             </Link>
-            <a
-              href={location.pathname === "/" ? "#download" : "/#download"}
+            <Link
+              to="/download"
               onClick={() => setIsOpen(false)}
               className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-3 text-sm text-primary-foreground font-heading font-extrabold transition-transform hover:scale-105 active:scale-95"
             >
               <Download className="h-4 w-4" />
               Baixar
-            </a>
+            </Link>
           </div>
         </div>
       )}

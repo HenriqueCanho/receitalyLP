@@ -70,8 +70,58 @@ const AppScreensSection = () => {
 
         {/* Carousel */}
         <div className="flex flex-col items-center">
-          <div className="flex items-center gap-4 md:gap-8 w-full max-w-3xl mx-auto">
-            {/* Left arrow */}
+          {/* Mobile layout: stacked */}
+          <div className="flex flex-col items-center gap-6 md:hidden">
+            <img
+              src={screen.image}
+              alt={`Tela ${screen.title} do Receitaly`}
+              className="w-52 rounded-[2rem] object-cover transition-all duration-500"
+              loading="lazy"
+            />
+
+            <div className="text-center px-4">
+              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-muted text-primary">
+                <screen.icon className="h-5 w-5" strokeWidth={1.5} />
+              </div>
+              <h3 className="text-xl text-secondary mb-2">{screen.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{screen.description}</p>
+            </div>
+
+            {/* Navigation */}
+            <div className="flex items-center gap-4">
+              <button
+                onClick={prev}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated active:scale-95"
+                aria-label="Anterior"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+
+              <div className="flex gap-2">
+                {screens.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActive(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      i === active ? "w-6 bg-primary" : "w-2 bg-border"
+                    }`}
+                    aria-label={`Ir para ${screens[i].title}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={next}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated active:scale-95"
+                aria-label="Próximo"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop layout: side by side */}
+          <div className="hidden md:flex items-center gap-8 w-full max-w-3xl mx-auto">
             <button
               onClick={prev}
               className="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
@@ -80,32 +130,27 @@ const AppScreensSection = () => {
               <ChevronLeft className="h-5 w-5" />
             </button>
 
-            {/* Image */}
             <img
               src={screen.image}
               alt={`Tela ${screen.title} do Receitaly`}
-              className="flex-shrink-0 w-48 md:w-60 rounded-[2rem] object-cover transition-all duration-500"
+              className="flex-shrink-0 w-60 rounded-[2rem] object-cover transition-all duration-500"
               loading="lazy"
             />
 
-            {/* Text */}
             <div className="flex-1 text-left min-w-0">
               <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-muted text-primary">
                 <screen.icon className="h-6 w-6" strokeWidth={1.5} />
               </div>
-              <h3 className="text-2xl md:text-3xl text-secondary mb-3">{screen.title}</h3>
+              <h3 className="text-3xl text-secondary mb-3">{screen.title}</h3>
               <p className="text-muted-foreground leading-relaxed">{screen.description}</p>
 
-              {/* Dots */}
               <div className="flex gap-2 mt-6">
                 {screens.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => setActive(i)}
                     className={`h-2.5 rounded-full transition-all duration-300 ${
-                      i === active
-                        ? "w-8 bg-primary"
-                        : "w-2.5 bg-border hover:bg-muted-foreground/40"
+                      i === active ? "w-8 bg-primary" : "w-2.5 bg-border hover:bg-muted-foreground/40"
                     }`}
                     aria-label={`Ir para ${screens[i].title}`}
                   />
@@ -113,7 +158,6 @@ const AppScreensSection = () => {
               </div>
             </div>
 
-            {/* Right arrow */}
             <button
               onClick={next}
               className="flex-shrink-0 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-card transition-all hover:shadow-elevated hover:scale-105 active:scale-95"
