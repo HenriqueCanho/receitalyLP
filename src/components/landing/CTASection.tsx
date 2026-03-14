@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { Link } from "react-router-dom";
 import logoTransparente from "@/assets/logo-transparente.png";
 
 const CTASection = () => {
