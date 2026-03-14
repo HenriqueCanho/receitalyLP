@@ -3,7 +3,7 @@ import { Users, Trophy, TrendingUp } from "lucide-react";
 const stats = [
   { icon: Users, value: "12k+", label: "Usuários ativos" },
   { icon: Trophy, value: "5k+", label: "Receitas publicadas" },
-  { icon: TrendingUp, value: "50k+", label: "Receitas favoritadas" },
+  { icon: TrendingUp, value: "150+", label: "Receitas favoritadas" },
 ];
 
 const SocialSection = () => {
