@@ -15,6 +15,7 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <BenefitsSection />
+      <AppScreensSection />
       <CommunityRecipesSection />
       <SocialSection />
       <TestimonialsSection />
