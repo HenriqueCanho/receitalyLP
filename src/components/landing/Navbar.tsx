@@ -2,6 +2,7 @@ import { Download, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import logo from "@/assets/logo.png";
+import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const location = useLocation();
@@ -26,13 +27,16 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-4">
           <Link to="/privacidade" className={navLinkClass("/privacidade")}>Privacidade</Link>
           <Link to="/suporte" className={navLinkClass("/suporte")}>Suporte</Link>
-          <Link
-            to="/download"
-            className="inline-flex items-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 text-sm text-primary-foreground font-heading font-extrabold transition-transform hover:scale-105 active:scale-95"
-          >
-            <Download className="h-4 w-4" />
-            Baixar
-          </Link>
+          <Button asChild className="group relative overflow-hidden pr-14 font-heading font-extrabold">
+            <Link to="/download">
+              <span className="mr-5 transition-opacity duration-500 group-hover:opacity-0">
+                Baixar
+              </span>
+              <span className="absolute inset-y-1 right-1 z-10 grid w-8 place-items-center rounded-sm bg-primary-foreground/15 text-primary-foreground transition-all duration-500 group-hover:w-[calc(100%-0.5rem)] group-active:scale-95">
+                <Download className="h-4 w-4" />
+              </span>
+            </Link>
+          </Button>
         </div>
 
         {/* Mobile toggle */}
@@ -55,14 +59,19 @@ const Navbar = () => {
             <Link to="/suporte" className={navLinkClass("/suporte")} onClick={() => setIsOpen(false)}>
               Suporte
             </Link>
-            <Link
-              to="/download"
-              onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-3 text-sm text-primary-foreground font-heading font-extrabold transition-transform hover:scale-105 active:scale-95"
-            >
-              <Download className="h-4 w-4" />
-              Baixar
-            </Link>
+            <Button asChild className="group relative w-full overflow-hidden pr-14 font-heading font-extrabold">
+              <Link
+                to="/download"
+                onClick={() => setIsOpen(false)}
+              >
+                <span className="mr-5 transition-opacity duration-500 group-hover:opacity-0">
+                  Baixar
+                </span>
+                <span className="absolute inset-y-1 right-1 z-10 grid w-8 place-items-center rounded-sm bg-primary-foreground/15 text-primary-foreground transition-all duration-500 group-hover:w-[calc(100%-0.5rem)] group-active:scale-95">
+                  <Download className="h-4 w-4" />
+                </span>
+              </Link>
+            </Button>
           </div>
         </div>
       )}

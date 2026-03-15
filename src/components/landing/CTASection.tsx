@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import logoTransparente from "@/assets/logo-transparente.png";
+import { Button } from "@/components/ui/button";
 
 const CTASection = () => {
   return (
@@ -18,13 +19,20 @@ const CTASection = () => {
           <p className="text-secondary-foreground/70 mb-8 max-w-md mx-auto">
             Baixe o Receitaly gratuitamente e descubra milhares de receitas saudáveis e deliciosas.
           </p>
-          <Link
-            to="/download"
-            className="inline-flex items-center gap-2 rounded-[8px] bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
+          <Button
+            asChild
+            size="lg"
+            className="group relative overflow-hidden pr-16 text-lg font-heading font-extrabold"
           >
-            <Download className="h-5 w-5" />
-            Baixar o app
-          </Link>
+            <Link to="/download">
+              <span className="mr-8 transition-opacity duration-500 group-hover:opacity-0">
+                Baixar o app
+              </span>
+              <span className="absolute inset-y-1 right-1 z-10 grid w-10 place-items-center rounded-sm bg-primary-foreground/15 text-primary-foreground transition-all duration-500 group-hover:w-[calc(100%-0.5rem)] group-active:scale-95">
+                <Download className="h-5 w-5" />
+              </span>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

@@ -1,5 +1,7 @@
 import heroMockup from "@/assets/hero-mockup.png";
 import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SOCIAL_LINKS } from "@/components/landing/socialLinks";
 
 const HeroSection = () => {
   return (
@@ -17,13 +19,44 @@ const HeroSection = () => {
           <p className="text-lg text-muted-foreground max-w-md mx-auto md:mx-0 mb-8">
             Crie, descubra e compartilhe receitas saudáveis com uma comunidade apaixonada por boa comida.
           </p>
-          <a
-            href="#download"
-            className="inline-flex items-center gap-2 rounded-[8px] bg-primary px-8 py-4 text-primary-foreground font-heading font-extrabold text-lg shadow-elevated transition-transform hover:scale-105 active:scale-95"
+          <Button
+            asChild
+            size="lg"
+            className="group relative overflow-hidden pr-16 text-lg font-heading font-extrabold shadow-elevated"
           >
-            <Download className="h-5 w-5" />
-            Baixar o app
-          </a>
+            <a href="#download">
+              <span className="mr-8 transition-opacity duration-500 group-hover:opacity-0">
+                Baixar o app
+              </span>
+              <span className="absolute inset-y-1 right-1 z-10 grid w-10 place-items-center rounded-sm bg-primary-foreground/15 text-primary-foreground transition-all duration-500 group-hover:w-[calc(100%-0.5rem)] group-active:scale-95">
+                <Download className="h-5 w-5" />
+              </span>
+            </a>
+          </Button>
+
+          <div className="mt-6 flex flex-col items-center gap-3 md:items-start">
+            <p className="text-xs font-heading font-extrabold uppercase tracking-[0.18em] text-primary/80">
+              Acompanhe nas redes
+            </p>
+            <div className="flex items-center gap-3">
+              {SOCIAL_LINKS.map((link) => {
+                const Icon = link.icon;
+
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/20 bg-background/80 text-primary shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-elevated"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Mockup */}
