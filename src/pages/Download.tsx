@@ -30,13 +30,15 @@ const Download = () => {
         </a>
 
         {/* Play Store */}
-        <button
-          disabled
-          className="flex-1 flex items-center justify-center gap-3 rounded-xl bg-muted text-muted-foreground px-6 py-4 font-heading font-extrabold text-lg cursor-not-allowed opacity-60"
+        <a
+          href="https://play.google.com/store/apps/details?id=com.henrique_canho.receitalyapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 flex items-center justify-center gap-3 rounded-xl bg-secondary text-secondary-foreground px-6 py-4 font-heading font-extrabold text-lg transition-transform hover:scale-105 active:scale-95"
         >
           <Play className="h-6 w-6" />
-          Em breve
-        </button>
+          Play Store
+        </a>
       </div>
 
       <Link to="/" className="mt-10 text-sm text-primary font-heading font-extrabold hover:underline">
